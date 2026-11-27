@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy CampusCircle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial,sans-serif;background:#f7f7f7;color:#202020}
+button{border:0;cursor:pointer;font-weight:700}.app{min-height:100vh}.top{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;box-shadow:0 1px 8px #00000012;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:900;color:#fc8019}.logo span{color:#222}.pill{background:#fff1e8;color:#fc8019;padding:9px 14px;border-radius:20px;font-size:13px}
+.page{max-width:1180px;margin:auto;padding:42px 24px}.hero{background:linear-gradient(135deg,#fff8f2,#fff);border-radius:28px;padding:55px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+h1{font-size:46px;line-height:1.05;margin:15px 0}.orange{color:#fc8019}.muted{color:#707070;line-height:1.7}.cta{background:#fc8019;color:#fff;padding:15px 22px;border-radius:12px;margin-top:25px;font-size:15px}.secondary{background:#eee;color:#222;margin-left:10px}
+.phone{background:#181818;border-radius:32px;padding:11px;max-width:330px;margin:auto;box-shadow:0 20px 50px #0002}.screen{background:#fff;border-radius:24px;padding:22px;min-height:500px}.minihead{display:flex;justify-content:space-between;align-items:center}.food{background:#fff7ef;border-radius:18px;padding:18px;margin-top:20px}.avatar{width:40px;height:40px;border-radius:50%;background:#ffd9bf;display:inline-flex;align-items:center;justify-content:center;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0}.stat,.card{background:#fff;border-radius:20px;padding:25px;box-shadow:0 8px 25px #00000009}.stat b{font-size:28px;color:#fc8019}.section{margin-top:35px}.section h2{margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card h3{margin:12px 0}.icon{font-size:30px}
+.demo{display:none}.demo.active{display:block}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.nav button{background:#eee;padding:10px 14px;border-radius:10px}.nav button.active{background:#fc8019;color:#fff}.panel{background:#fff;border-radius:20px;padding:28px;box-shadow:0 8px 25px #0000000d}.step{display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid #eee}.num{width:32px;height:32px;border-radius:50%;background:#fc8019;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}.row{display:flex;justify-content:space-between;gap:20px;align-items:center}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.chip{padding:9px 13px;border:1px solid #ddd;border-radius:20px;background:#fff}.chip.selected{background:#fff0e6;border-color:#fc8019;color:#fc8019}.restaurant{border:1px solid #eee;border-radius:16px;padding:18px;margin:12px 0}.bar{height:10px;background:#eee;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#fc8019}.success{background:#eefbf2;padding:16px;border-radius:14px;color:#26743b;margin-top:15px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:30px}.grid,.stats{grid-template-columns:1fr}.top{padding:0 20px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">swiggy <span>CampusCircle</span></div><div class="pill">Campus Prototype • BIT</div></header>
+<div class="page">
+<section id="home" class="demo active">
+<div class="hero">
+<div><div class="pill">A student-first group ordering experience</div><h1>Order together.<br><span class="orange">Decide together.</span></h1><p class="muted">CampusCircle makes group food ordering easier when friends have different budgets, cuisines and preferences.</p>
+<button class="cta" onclick="show('create')">Create a Group →</button><button class="cta secondary" onclick="show('join')">Join a Group</button></div>
+<div class="phone"><div class="screen"><div class="minihead"><b>Friday Night Food</b><span>🛵</span></div><div class="food"><b>4 friends</b><p class="muted">Everyone chooses their own meal.</p><div style="margin-top:12px"><span class="avatar">M</span><span class="avatar">A</span><span class="avatar">P</span><span class="avatar">R</span></div></div><div class="food"><b>AI Group Match</b><p class="muted">3 restaurants fit your group's preferences.</p><div class="bar"><i style="width:86%"></i></div><p style="margin-top:8px;font-weight:700">86% group fit</p></div><button class="cta" style="width:100%">View recommendations</button></div></div>
+</div>
+<div class="stats"><div class="stat"><b>1</b><p>shared group</p></div><div class="stat"><b>4</b><p>individual choices</p></div><div class="stat"><b>AI</b><p>preference matching</p></div></div>
+<div class="section"><h2>Designed for campus occasions</h2><div class="grid"><div class="card"><div class="icon">👥</div><h3>Friend groups</h3><p class="muted">Everyone selects their own food without one person coordinating everything.</p></div><div class="card"><div class="icon">🏫</div><h3>Hostels & clubs</h3><p class="muted">Useful for study sessions, club meetings and campus gatherings.</p></div><div class="card"><div class="icon">🤖</div><h3>AI matching</h3><p class="muted">Rank options using budget, cuisine and dietary preferences.</p></div></div></div>
+</section>
+
+<section id="create" class="demo"><div class="nav"><button onclick="show('home')">← Home</button></div><div class="panel"><h2>Create your CampusCircle</h2><p class="muted">Set up a group and invite your friends.</p><div class="section"><label>Group name</label><input id="gname" value="Friday Night Food" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-top:8px"></div><div class="section"><label>Campus location</label><select style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-top:8px"><option>BIT Hostel</option><option>Main Block</option><option>College Gate</option></select></div><button class="cta" onclick="show('invite')">Create Group →</button></div></section>
+
+<section id="invite" class="demo"><div class="panel"><div class="row"><div><h2 id="groupTitle">Friday Night Food</h2><p class="muted">Invite friends with this group code.</p></div><div class="pill">FC2026</div></div><div class="section" style="text-align:center;background:#fafafa;padding:30px;border-radius:18px;font-size:45px">▦</div><p class="muted" style="text-align:center;margin-top:10px">Share code: <b>FC2026</b></p><div class="section"><div class="step"><div class="num">✓</div><div><b>Monika joined</b><p class="muted">Budget ₹200 • Vegetarian</p></div></div><div class="step"><div class="num">✓</div><div><b>Arun joined</b><p class="muted">Budget ₹250 • Non-veg</p></div></div><div class="step"><div class="num">3</div><div><b>Waiting for friends</b><p class="muted">Share the invite link</p></div></div></div><button class="cta" onclick="show('preferences')">Continue as a member →</button></div></section>
+
+<section id="join" class="demo"><div class="panel"><h2>Join a CampusCircle</h2><p class="muted">Enter the group code shared by your friend.</p><input value="FC2026" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin-top:18px"><button class="cta" onclick="show('preferences')">Join Group →</button></div></section>
+
+<section id="preferences" class="demo"><div class="panel"><h2>Your food preferences</h2><p class="muted">Tell CampusCircle what works for you.</p><div class="section"><b>Budget</b><div class="chips"><button class="chip selected">₹150</button><button class="chip">₹200</button><button class="chip">₹250</button><button class="chip">₹300+</button></div></div><div class="section"><b>Cuisine</b><div class="chips"><button class="chip selected">South Indian</button><button class="chip">Chinese</button><button class="chip">Fast Food</button><button class="chip">North Indian</button></div></div><div class="section"><b>Diet</b><div class="chips"><button class="chip selected">Vegetarian</button><button class="chip">Non-Vegetarian</button></div></div><button class="cta" onclick="show('ai')">Find Group Matches →</button></div></section>
+
+<section id="ai" class="demo"><div class="panel"><div class="pill">🤖 CampusCircle AI</div><h2 style="margin-top:14px">Best matches for your group</h2><p class="muted">Ranked using budget, cuisine and group preferences.</p>
+<div class="restaurant"><div class="row"><div><h3>Restaurant A</h3><p>₹780 total • 4.6 ★</p></div><div class="pill">86% fit</div></div><p class="muted">Fits 4/4 budgets • 3 preferences matched</p><button class="cta" onclick="show('cart')">Choose this option</button></div>
+<div class="restaurant"><div class="row"><div><h3>Restaurant B</h3><p>₹720 total • 4.4 ★</p></div><div class="pill">78% fit</div></div><p class="muted">Fits 3/4 budgets • 4 preferences matched</p></div>
+<div class="restaurant"><div class="row"><div><h3>Restaurant C</h3><p>₹850 total • 4.7 ★</p></div><div class="pill">74% fit</div></div><p class="muted">Fits 4/4 budgets • 2 preferences matched</p></div>
+</div></section>
+
+<section id="cart" class="demo"><div class="panel"><h2>Friday Night Food</h2><p class="muted">Each member chooses independently.</p><div class="section"><div class="step"><div class="num">M</div><div style="flex:1"><b>Monika</b><p>Paneer Biryani</p></div><b>₹180</b></div><div class="step"><div class="num">A</div><div style="flex:1"><b>Arun</b><p>Chicken Rice</p></div><b>₹220</b></div><div class="step"><div class="num">P</div><div style="flex:1"><b>Priya</b><p>Veg Noodles</p></div><b>₹160</b></div><div class="step"><div class="num">R</div><div style="flex:1"><b>Rahul</b><p>Burger</p></div><b>₹190</b></div></div><div class="success"><b>Total ₹750</b><br>4 members • shared delivery location</div><button class="cta" onclick="show('tracking')">Confirm Group Order →</button></div></section>
+
+<section id="tracking" class="demo"><div class="panel"><div class="pill">Order #CC2026</div><h2 style="margin-top:14px">Your group order is on the way 🚴</h2><div class="section"><div class="step"><div class="num">✓</div><div><b>Group confirmed</b><p class="muted">4 members completed their choices</p></div></div><div class="step"><div class="num">✓</div><div><b>Restaurant accepted</b><p class="muted">Food is being prepared</p></div></div><div class="step"><div class="num">3</div><div><b>Delivery partner arriving</b><p class="muted">ETA: 28 minutes</p></div></div></div><div class="success">Everyone can follow the same group order status.</div><button class="cta" onclick="show('home')">Back to CampusCircle</button></div></section>
+</div></div>
+<script>
+function show(id){document.querySelectorAll('.demo').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected')}));
+</script>
+</body></html>
